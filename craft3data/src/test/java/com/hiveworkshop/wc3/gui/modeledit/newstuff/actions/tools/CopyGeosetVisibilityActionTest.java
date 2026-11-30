@@ -97,7 +97,7 @@ public class CopyGeosetVisibilityActionTest {
 	private static AnimFlag visibility(final int firstTime, final double firstValue, final int secondTime,
 			final double secondValue) {
 		final AnimFlag visibility = new AnimFlag("Alpha");
-		visibility.addTag("Linear");
+		visibility.setInterpType(InterpolationType.LINEAR);
 		visibility.addEntry(firstTime, firstValue);
 		visibility.addEntry(secondTime, secondValue);
 		return visibility;
