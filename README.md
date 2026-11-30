@@ -5,6 +5,16 @@ This repository contains the sourcecode for the Reteras Model Studio application
 
 Reteras Model Studio is a Java-based Warcraft III model file editor that supports both the legacy 2003 MDX model format and game as well as the new Warcraft III Reforged MDX model files.
 
+## Matching pasted geometry to Death/Decay
+
+This fork adds an optional **Match Death/Decay** toolbar button (also available under **Scripts → Match Selected Geoset Death/Decay**):
+
+1. Select the vertices or faces of the newly attached piece.
+2. Click **Match Death/Decay**.
+3. Choose an existing body/flesh geoset whose visibility the new piece should follow.
+
+RMS copies that reference geoset's complete animated Alpha track to the selected geoset, including its Death and Decay behavior. The operation supports Undo/Redo and does not change materials or bone rigging. If a piece stays still rather than merely remaining visible, rig it to the target model's animated bones first.
+
 # Building
 1. Download an IDE that supports gradle. For this project I suggest Eclipse 2018-09. (https://www.eclipse.org/downloads/packages/release/2018-09/r)
 2. Clone the repository from https://github.com/Retera/ReterasModelStudio.git (you can either download the ZIP, or use git)

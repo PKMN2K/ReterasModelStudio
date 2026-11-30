@@ -1,0 +1,33 @@
+name: Build RMS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Test and build
+        run: ./gradlew :craft3data:test :matrixeater:dist --no-daemon
+
+      - name: Upload runnable JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ReterasModelStudio-death-decay-visibility
+          path: matrixeater/build/libs/*.jar
+          if-no-files-found: error

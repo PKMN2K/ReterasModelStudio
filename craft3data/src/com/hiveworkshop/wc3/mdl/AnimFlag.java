@@ -1369,7 +1369,7 @@ public class AnimFlag {
 
 	public AnimFlag(final AnimFlag af) {
 		title = af.title;
-		tags = af.tags;
+		tags = new ArrayList<>(af.tags);
 		globalSeq = af.globalSeq;
 		globalSeqId = af.globalSeqId;
 		hasGlobalSeq = af.hasGlobalSeq;
@@ -1382,7 +1382,7 @@ public class AnimFlag {
 
 	public static AnimFlag buildEmptyFrom(final AnimFlag af) {
 		final AnimFlag na = new AnimFlag(af.title);
-		na.tags = af.tags;
+		na.tags = new ArrayList<>(af.tags);
 		na.globalSeq = af.globalSeq;
 		na.globalSeqId = af.globalSeqId;
 		na.hasGlobalSeq = af.hasGlobalSeq;

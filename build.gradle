@@ -79,6 +79,7 @@ project(":craft3data") {
 		api "org.lwjgl.lwjgl:lwjgl_util:${lwjglVersion}"
 		api "net.nikr:dds:1.0.0"
         api "com.glazedlists:glazedlists:1.11.0"
+		testImplementation "junit:junit:4.13.2"
 //        compile "com.github.ebourg:infonode:master"
 //        compile "com.github.DrSuperGood:blp-iio-plugin:master"
 		api files(fileTree(dir:'../jars', includes: ['*.jar']))
